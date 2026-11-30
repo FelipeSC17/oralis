@@ -1,0 +1,19 @@
+# Endereço público do Oralis. O Caddy pega e renova sozinho o certificado HTTPS (Let's Encrypt).
+{$DOMINIO} {
+	encode zstd gzip
+
+	# API e tempo real vão para o servidor do Oralis.
+	# O webhook do WhatsApp NÃO passa por aqui: a Evolution fala com o Oralis por dentro do Docker.
+	@api path /api/* /socket.io/* /health
+	handle @api {
+		reverse_proxy backend:3333
+	}
+
+	handle {
+		reverse_proxy frontend:3000
+	}
+
+	# ">" = aplicado depois da resposta do Oralis: um cabeçalho só (antes saía duplicado na API).
+	header >Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	header -Server
+}

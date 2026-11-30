@@ -1,0 +1,17 @@
+{
+  "name": "sorriso-perfeito",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Oralis: gestão odontológica com atendimento automatizado pela Bia",
+  "scripts": {
+    "instalar": "npm install && npm install --prefix backend && npm install --prefix frontend",
+    "dev": "concurrently -k -n backend,frontend -c cyan,magenta \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "db:setup": "npm run db:setup --prefix backend",
+    "db:reset": "npm run db:reset --prefix backend",
+    "db:studio": "npm run db:studio --prefix backend",
+    "simular:bia": "npm run simular:bia --prefix backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

@@ -1,0 +1,177 @@
+@import 'tailwindcss';
+
+/*
+ * Identidade visual — Oralis (degradê da marca: #4f46e5 → #8b5cf6 → #d946ef)
+ *
+ * Paleta análoga em torno do violeta, sobre neutros levemente arroxeados,
+ * com um toque complementar quente (pêssego) usado com parcimônia.
+ *   • Neutros "porcelana" (canvas → frame → surface): profundidade sem cinza frio.
+ *   • Ameixa profunda (night) no lugar do preto puro: destaques sofisticados.
+ *   • Lilás em 8 tons: acento principal, sempre com texto escuro por cima.
+ *   • Pêssego (blush): calor e acolhimento, só em gradientes e enfeites.
+ * Todos os pares de texto/fundo foram conferidos (≥ 4,5:1).
+ */
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  /* Superfícies */
+  --color-canvas: #c9bcf0;
+  --color-frame: #efe9fb;
+  --color-surface: #fbf9ff;
+  --color-field: #efeafa;
+  --color-line: #e0d9f1;
+
+  /* Tinta (textos) */
+  --color-ink: #1c1726;
+  --color-ink-2: #4a4360;
+  --color-ink-3: #5f5874;
+
+  /* Lilás (acento principal) */
+  --color-lav-50: #f8f5fe;
+  --color-lav-100: #efeafb;
+  --color-lav-200: #e2d9f7;
+  --color-lav-300: #cbbdf1;
+  --color-lav-400: #a891e6;
+  --color-lav-500: #7a5cd0;
+  --color-lav-600: #6448bd;
+  --color-lav-700: #4f3a99;
+
+  /* Pêssego (acento complementar, só decorativo) */
+  --color-blush-50: #fdf6f1;
+  --color-blush-100: #faebe1;
+  --color-blush-300: #efc9b2;
+
+  /* Ameixa profunda (barra lateral, botões principais, cartões escuros) */
+  --color-night: #1e1a2b;
+  --color-night-2: #2b2540;
+
+  /* Estados (sempre com ícone/texto, nunca só a cor) */
+  --color-good: #1f7d62;
+  --color-bad: #c23b4e;
+  --color-warn: #976509;
+
+  --radius-card: 1.75rem;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: var(--color-canvas);
+}
+
+body {
+  @apply min-h-screen text-ink antialiased;
+  /* Fundo lilás encorpado com luzes de violeta e pêssego: os cartões de vidro se destacam sobre ele */
+  background-image:
+    radial-gradient(60rem 40rem at 8% -5%, rgb(122 92 208 / 0.55), transparent 62%),
+    radial-gradient(52rem 36rem at 100% 10%, rgb(239 180 200 / 0.55), transparent 60%),
+    radial-gradient(50rem 34rem at 70% 110%, rgb(239 201 178 / 0.7), transparent 60%),
+    linear-gradient(160deg, #d9cff6, #e6dcf3);
+  background-attachment: fixed;
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+/* Números alinhados (indicadores, horários, preços) */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Cartão padrão do painel: vidro fosco sobre o fundo lilás,
+ * com borda clara e sombra em camadas tingida de ameixa.
+ */
+@utility glass-card {
+  background-color: rgb(250 247 255 / 0.72);
+  backdrop-filter: blur(22px) saturate(1.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  border-radius: var(--radius-card);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.65) inset,
+    0 1px 2px rgb(30 26 43 / 0.05),
+    0 26px 50px -30px rgb(60 40 120 / 0.55);
+}
+
+/* Barra lateral: ameixa profunda com brilho violeta no topo */
+@utility sidebar-panel {
+  background:
+    radial-gradient(18rem 14rem at 20% 0%, rgb(122 92 208 / 0.5), transparent 70%),
+    linear-gradient(180deg, var(--color-night-2), var(--color-night));
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.07) inset,
+    0 30px 60px -28px rgb(30 26 43 / 0.9);
+}
+
+/* Tela de login: noite ameixa com luzes em movimento lento */
+@utility login-aurora {
+  background: linear-gradient(150deg, #120e1f, #1e1a2b 45%, #2b1f4d);
+}
+
+@utility login-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+  animation: orb-float 16s ease-in-out infinite alternate;
+}
+
+@utility login-orb-a {
+  top: -10rem;
+  left: -6rem;
+  width: 34rem;
+  height: 34rem;
+  background: rgb(122 92 208 / 0.6);
+}
+
+@utility login-orb-b {
+  right: -8rem;
+  bottom: -12rem;
+  width: 36rem;
+  height: 36rem;
+  background: rgb(239 170 178 / 0.34);
+  animation-delay: -6s;
+}
+
+@keyframes orb-float {
+  to {
+    transform: translate3d(4rem, 3rem, 0) scale(1.12);
+  }
+}
+
+@utility card-dark {
+  color: white;
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(22rem 14rem at 100% 0%, rgb(122 92 208 / 0.45), transparent 70%),
+    linear-gradient(160deg, var(--color-night-2), var(--color-night));
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.04) inset,
+    0 22px 44px -24px rgb(30 26 43 / 0.7);
+}
+
+/* Barras de rolagem discretas */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d4cfe0 transparent;
+}
+
+::selection {
+  background: var(--color-lav-200);
+  color: var(--color-ink);
+}
+
+/* Foco visível para navegação por teclado */
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-lav-500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

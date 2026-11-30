@@ -1,0 +1,63 @@
+<p align="center">
+  <img src="docs/marca/oralis-logo-original.jpg" alt="Oralis" width="140">
+</p>
+
+<h1 align="center">Oralis</h1>
+<p align="center">Gestão para clínicas odontológicas com uma assistente de IA que conversa com pacientes e marca consultas.</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-16-black?logo=next.js">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black">
+  <img src="https://img.shields.io/badge/Express-5-000?logo=express">
+  <img src="https://img.shields.io/badge/Prisma-ORM-2D3748?logo=prisma">
+  <img src="https://img.shields.io/badge/Socket.IO-tempo%20real-010101?logo=socket.io">
+  <img src="https://img.shields.io/badge/IA-Gemini%20%7C%20Claude-8B5CF6">
+</p>
+
+---
+
+## O que ele faz
+
+- **Agenda** da clínica por dentista, com status (confirmada, compareceu, faltou) e atualização em tempo real.
+- **Bia, a assistente de IA**: responde pacientes, tira dúvidas sobre procedimentos, preços e convênios e **marca a consulta sozinha** na agenda. O provedor (Google Gemini ou Anthropic Claude) e o modelo são escolhidos no painel.
+- **Atendimento**: conversas em andamento, com a equipe podendo assumir de onde a IA parou.
+- **Administração**: dados da clínica, procedimentos e preços, dentistas, horários, convênios, equipe e perfis de acesso.
+- Páginas de **privacidade e termos** e minuta de contrato de tratamento de dados (LGPD).
+
+## Arquitetura
+
+```
+frontend/   Next.js 16 + React 19 + Tailwind CSS 4   (painel)
+backend/    Node.js + Express 5 + Prisma + Socket.IO  (API, IA, tempo real)
+deploy/     Docker Compose + Caddy (HTTPS) + backup diário
+```
+
+- Banco: SQLite em desenvolvimento, PostgreSQL (Supabase) em produção.
+- WhatsApp: integração preparada com a Evolution API.
+
+## Segurança
+
+- Senhas com **scrypt** e sal; sessão em cookie `httpOnly` / `SameSite` guardada só como hash.
+- Chaves de API da IA **criptografadas no banco (AES-256-GCM)** e mascaradas na tela.
+- Toda entrada validada com **Zod** no servidor; sem SQL montado à mão.
+- Permissões por perfil (recepção x administrador) conferidas no servidor e cobertas por **41 testes automatizados**.
+
+Auditoria técnica completa em [`docs/auditoria-2026-11-03.md`](docs/auditoria-2026-11-03.md).
+
+## Rodar localmente
+
+```bash
+npm run instalar
+npm run db:setup   # cria o banco com uma clínica de demonstração
+npm run dev        # painel em http://localhost:3000, API em http://localhost:3333
+```
+
+Passo a passo completo (inclusive como ligar a IA de graça): [`docs/COMO-RODAR.md`](docs/COMO-RODAR.md).
+
+## Status
+
+Protótipo completo, preparado para teste em clínica. Ainda não está em produção.
+
+---
+
+Desenvolvido por [Felipe Soares Cavalcante](https://github.com/FelipeSC17), com desenvolvimento assistido por IA (Claude Code).

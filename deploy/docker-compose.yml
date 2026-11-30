@@ -1,0 +1,78 @@
+# Oralis em produção, num servidor só (Oracle Cloud Always Free).
+# Banco do Oralis e da Evolution: Supabase (fora do servidor). Endereço com HTTPS: Caddy + DuckDNS.
+# Ligar/atualizar: docker compose up -d --build   (dentro desta pasta)
+name: oralis
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMINIO: ${DOMINIO}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [frontend, backend]
+    mem_limit: 128m
+
+  frontend:
+    build:
+      context: ../frontend
+      args:
+        NEXT_PUBLIC_API_URL: https://${DOMINIO}
+    restart: unless-stopped
+    mem_limit: 384m
+
+  backend:
+    build: ../backend
+    restart: unless-stopped
+    env_file: .env.producao
+    environment:
+      NODE_ENV: production
+      PORT: "3333"
+      CORS_ORIGIN: https://${DOMINIO}
+      # O visitante chega pelo Caddy, dentro da rede privada do Docker.
+      TRUST_PROXY: uniquelocal
+      EVOLUTION_API_URL: http://evolution:8080
+      EVOLUTION_INSTANCE_NAME: oralis-clinica
+    depends_on: [evolution]
+    mem_limit: 512m
+
+  evolution:
+    # Versão fixa: a 2.4 passou a exigir licença.
+    image: evoapicloud/evolution-api:v2.3.7
+    restart: unless-stopped
+    env_file: .env.evolution
+    volumes:
+      - evolution_instances:/evolution/instances
+    depends_on: [redis]
+    mem_limit: 768m
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    mem_limit: 96m
+
+  # Supabase grátis não faz backup: uma cópia por dia do banco do Oralis, 14 guardadas em ./backups.
+  backup:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    env_file: .env.producao
+    entrypoint: ["sh", "/backup.sh"]
+    volumes:
+      - ./backup.sh:/backup.sh:ro
+      - ./backups:/backups
+    mem_limit: 128m
+
+volumes:
+  caddy_data:
+  caddy_config:
+  evolution_instances:
+  redis_data:
