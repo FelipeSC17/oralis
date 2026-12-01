@@ -24,6 +24,13 @@
 - **Administração**: dados da clínica, procedimentos e preços, dentistas, horários, convênios, equipe e perfis de acesso.
 - Páginas de **privacidade e termos** e minuta de contrato de tratamento de dados (LGPD).
 
+## Destaques técnicos
+
+- **IA com ferramentas de verdade (tool calling)** — a Bia não só conversa: ela chama funções tipadas e validadas com Zod para consultar horários livres, agendar, remarcar, confirmar e cancelar consultas, ou chamar a recepção. Veja [`bia.tools.ts`](backend/src/modules/bia/bia.tools.ts).
+- **Um código, três provedores de IA** — a mesma conversa roda em Gemini, Claude ou OpenAI ([`bia.gemini.ts`](backend/src/modules/bia/bia.gemini.ts), [`bia.claude.ts`](backend/src/modules/bia/bia.claude.ts), [`bia.openai.ts`](backend/src/modules/bia/bia.openai.ts)); o provedor e o modelo são trocados no painel, sem reiniciar.
+- **Tempo real** — quando a Bia marca uma consulta, a agenda aberta na recepção atualiza sozinha via Socket.IO.
+- **Segurança testada** — permissões por perfil cobertas por testes de integração em [`tests/permissoes.test.ts`](backend/tests/permissoes.test.ts).
+
 ## Arquitetura
 
 ```
