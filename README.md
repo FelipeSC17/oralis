@@ -67,4 +67,4 @@ Protótipo completo, preparado para teste em clínica. Ainda não está em produ
 
 ---
 
-Desenvolvido por [Felipe Soares Cavalcante](https://github.com/FelipeSC17), com desenvolvimento assistido por IA (Claude Code).
+Desenvolvido por [Felipe Soares Cavalcante](https://github.com/FelipeSC17).
