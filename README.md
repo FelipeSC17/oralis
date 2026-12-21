@@ -6,6 +6,7 @@
 <p align="center">Gestão para clínicas odontológicas com uma assistente de IA que conversa com pacientes e marca consultas.</p>
 
 <p align="center">
+  <a href="https://github.com/FelipeSC17/oralis/actions/workflows/ci.yml"><img src="https://github.com/FelipeSC17/oralis/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Next.js-16-black?logo=next.js">
   <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black">
   <img src="https://img.shields.io/badge/Express-5-000?logo=express">
