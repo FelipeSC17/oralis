@@ -55,6 +55,11 @@ Auditoria técnica completa em [`docs/auditoria-2026-11-03.md`](docs/auditoria-2
 
 ```bash
 npm run instalar
+
+# Copie banco-local/.env.example para banco-local/.env e backend/.env.example para backend/.env.
+# Escolha uma senha e use a mesma em POSTGRES_PASSWORD e no lugar de SENHA no DATABASE_URL.
+docker compose -f banco-local/docker-compose.yml up -d
+
 npm run db:setup   # cria o banco com uma clínica de demonstração
 npm run dev        # painel em http://localhost:3000, API em http://localhost:3333
 ```
