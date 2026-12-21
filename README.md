@@ -12,15 +12,25 @@
   <img src="https://img.shields.io/badge/Express-5-000?logo=express">
   <img src="https://img.shields.io/badge/Prisma-ORM-2D3748?logo=prisma">
   <img src="https://img.shields.io/badge/Socket.IO-tempo%20real-010101?logo=socket.io">
-  <img src="https://img.shields.io/badge/IA-Gemini%20%7C%20Claude-8B5CF6">
+  <img src="https://img.shields.io/badge/IA-Gemini%20%7C%20Claude%20%7C%20OpenAI-8B5CF6">
 </p>
+
+<p align="center">
+  <img src="docs/telas/atendimento.webp" alt="Conversa em que a Bia responde a paciente e marca a consulta" width="100%">
+</p>
+<p align="center"><sub>A Bia responde, oferece horários e marca a consulta. Dados de exemplo.</sub></p>
+
+<p align="center">
+  <img src="docs/telas/agenda.webp" alt="Agenda da semana com consultas marcadas pela Bia e pela recepção" width="100%">
+</p>
+<p align="center"><sub>A mesma consulta na agenda: em roxo, o que a Bia marcou; em branco, o que a recepção marcou.</sub></p>
 
 ---
 
 ## O que ele faz
 
 - **Agenda** da clínica por dentista, com status (confirmada, compareceu, faltou) e atualização em tempo real.
-- **Bia, a assistente de IA**: responde pacientes, tira dúvidas sobre procedimentos, preços e convênios e **marca a consulta sozinha** na agenda. O provedor (Google Gemini ou Anthropic Claude) e o modelo são escolhidos no painel.
+- **Bia, a assistente de IA**: responde pacientes, tira dúvidas sobre procedimentos, preços e convênios e **marca a consulta sozinha** na agenda. O provedor (Gemini, Claude ou OpenAI) e o modelo são escolhidos no painel.
 - **Atendimento**: conversas em andamento, com a equipe podendo assumir de onde a IA parou.
 - **Administração**: dados da clínica, procedimentos e preços, dentistas, horários, convênios, equipe e perfis de acesso.
 - Páginas de **privacidade e termos** e minuta de contrato de tratamento de dados (LGPD).
@@ -40,7 +50,7 @@ backend/    Node.js + Express 5 + Prisma + Socket.IO  (API, IA, tempo real)
 deploy/     Docker Compose + Caddy (HTTPS) + backup diário
 ```
 
-- Banco: SQLite em desenvolvimento, PostgreSQL (Supabase) em produção.
+- Banco: PostgreSQL, em Docker no desenvolvimento e no Supabase em produção.
 - WhatsApp: integração preparada com a Evolution API.
 
 ## Segurança
@@ -50,7 +60,7 @@ deploy/     Docker Compose + Caddy (HTTPS) + backup diário
 - Toda entrada validada com **Zod** no servidor; sem SQL montado à mão.
 - Permissões por perfil (recepção x administrador) conferidas no servidor e cobertas por **41 testes automatizados**.
 
-Auditoria técnica completa em [`docs/auditoria-2026-11-03.md`](docs/auditoria-2026-11-03.md).
+Auditoria técnica de 03/11/2026, feita antes da migração para PostgreSQL: [`docs/auditoria-2026-11-03.md`](docs/auditoria-2026-11-03.md).
 
 ## Rodar localmente
 
