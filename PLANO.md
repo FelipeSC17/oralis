@@ -6,7 +6,7 @@
 |---|---|---|
 | **Frontend (painel)** | Dashboard, agenda, chat simulador, atendimento, mensagens, administrador. Next.js + Tailwind + Framer Motion + Lucide | `frontend/` |
 | **Backend (API)** | Regras da clínica, agenda, conversas, mensagens automáticas. Node.js + Express + TypeScript | `backend/` |
-| **Banco de dados** | Pacientes, procedimentos, preços, horários, consultas, mensagens. SQLite (local) → PostgreSQL (produção) | `backend/prisma/` |
+| **Banco de dados** | Pacientes, procedimentos, preços, horários, consultas, mensagens. PostgreSQL (Docker no desenvolvimento, Supabase em produção) | `backend/prisma/` |
 | **Tempo real** | Agenda e painéis atualizam sozinhos. Socket.IO | backend + frontend |
 | **IA (Bia)** | Triagem, dúvidas, valores, pagamento; marca, remarca e cancela via "ferramentas". Gemini (gratuito) ou Claude | `backend/src/modules/bia/` |
 | **Canal WhatsApp** | Evolution API (webhook já pronto). Até lá, o chat simulador local faz esse papel | `backend/src/modules/whatsapp/` |
