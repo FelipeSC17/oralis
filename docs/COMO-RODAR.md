@@ -2,8 +2,6 @@
 
 Agenda, atendimento e a assistente de IA Bia para clínicas odontológicas. A clínica de demonstração é a Sorriso Perfeito; o nome da clínica muda em Administração → Clínica.
 
-Plano completo em etapas: [PLANO.md](../PLANO.md)
-
 ## Como rodar (Windows / PowerShell)
 
 Pré-requisitos: Node.js 20 ou superior (`node -v`) e Docker Desktop aberto.
@@ -104,6 +102,5 @@ oralis/
 ├─ backend/      API Node.js + Express (agenda, Bia, WhatsApp)
 ├─ frontend/     Painel Next.js (dashboard, agenda, chat, atendimento, mensagens)
 ├─ banco-local/  PostgreSQL em Docker para desenvolvimento
-├─ deploy/       Publicação no servidor, HTTPS e backup
-└─ PLANO.md      Etapas do projeto
+└─ deploy/       Publicação no servidor, HTTPS e backup
 ```

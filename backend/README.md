@@ -1,6 +1,6 @@
-# Odonto CRM — Backend
+# Oralis: backend
 
-API Node.js + TypeScript (Express 5) do CRM e Atendimento Automatizado para Clínicas Odontológicas.
+API Node.js + TypeScript (Express 5) do Oralis: agenda, atendimento e a assistente Bia.
 A conexão com o WhatsApp é feita pela [Evolution API](https://github.com/EvolutionAPI/evolution-api).
 
 ## Estrutura
@@ -65,9 +65,3 @@ whatsappEvents.on('message:received', async (msg) => {
   // salvar lead, acionar IA, notificar o chat ao vivo...
 });
 ```
-
-## Próximos passos para produção
-
-- Persistência (PostgreSQL + Prisma) de leads e mensagens.
-- Fila (BullMQ/Redis) para processar mensagens com retry; trocar o `TtlCache` por Redis quando houver mais de uma réplica.
-- Rate limiting na rota pública e HTTPS no proxy reverso.

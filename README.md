@@ -50,8 +50,8 @@ backend/    Node.js + Express 5 + Prisma + Socket.IO  (API, IA, tempo real)
 deploy/     Docker Compose + Caddy (HTTPS) + backup diário
 ```
 
-- Banco: PostgreSQL, em Docker no desenvolvimento e no Supabase em produção.
-- WhatsApp: integração preparada com a Evolution API.
+- Banco: PostgreSQL, em Docker no desenvolvimento; a implantação usa Supabase.
+- WhatsApp: integração com a Evolution API. Sem ela, o sistema roda com o simulador de conversa.
 
 ## Segurança
 
@@ -59,8 +59,6 @@ deploy/     Docker Compose + Caddy (HTTPS) + backup diário
 - Chaves de API da IA **criptografadas no banco (AES-256-GCM)** e mascaradas na tela.
 - Toda entrada validada com **Zod** no servidor; sem SQL montado à mão.
 - Permissões por perfil (recepção x administrador) conferidas no servidor e cobertas por **41 testes automatizados**.
-
-Auditoria técnica de 03/11/2026, feita antes da migração para PostgreSQL: [`docs/auditoria-2026-11-03.md`](docs/auditoria-2026-11-03.md).
 
 ## Rodar localmente
 
